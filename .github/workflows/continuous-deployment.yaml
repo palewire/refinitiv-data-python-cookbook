@@ -46,11 +46,16 @@ jobs:
           LSEG_USERNAME: ${{ secrets.LSEG_USERNAME }}
           LSEG_PASSWORD: ${{ secrets.LSEG_PASSWORD }}
 
+      - name: Remove generated LSEG config
+        if: ${{ always() }}
+        run: rm -f docs/src/lseg-data.config.json
+        shell: bash
+
       - name: Upload release candidate
         uses: actions/upload-artifact@v7
         with:
           name: release-candidate
-          path: ./docs/
+          path: ./docs/_build/
 
   deploy:
     name: Deploy
@@ -62,7 +67,7 @@ jobs:
         uses: actions/download-artifact@v8
         with:
           name: release-candidate
-          path: ./docs/
+          path: ./docs/_build/
 
       - id: configure-aws
         name: Configure AWS Credentials
