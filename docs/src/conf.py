@@ -1,3 +1,5 @@
+"""Sphinx configuration for the LSEG Data Python Cookbook."""
+
 from datetime import datetime
 
 extensions = [

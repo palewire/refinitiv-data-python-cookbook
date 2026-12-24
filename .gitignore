@@ -108,3 +108,14 @@ venv.bak/
 
 # mypy
 .mypy_cache/
+
+# AI stuff
+.claude
+.goals
+
+# Environment files
+.env.worktree
+
+# Linters
+.ruff_cache/
+.ty/
