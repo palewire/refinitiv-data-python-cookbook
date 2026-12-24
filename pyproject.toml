@@ -27,19 +27,78 @@ classifiers = [
 
 [dependency-groups]
 dev = [
-    "twine",
-    "setuptools-scm",
+    "click",
     "pre-commit",
-    "mypy",
-    "types-requests",
-    "typing-extensions",
-    "flake8",
-    "flake8-bugbear",
-    "flake8-docstrings",
-    "flake8-simplify",
-    "pep8-naming",
-    "black",
+    "ruff",
+    "ty",
+    "zizmor",
+]
+test = [
+    "pytest",
+    "pytest-timeout",
 ]
 
 [tool.setuptools]
 packages = []
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle
+    "F",    # pyflakes
+    "B",    # flake8-bugbear
+    "W",    # pycodestyle warnings
+    "I",    # isort - import sorting
+    "UP",   # pyupgrade - modern Python idioms
+    "N",    # pep8-naming - naming conventions
+    "S",    # flake8-bandit - security issues
+    "SIM",  # flake8-simplify - code simplification
+    "PTH",  # flake8-use-pathlib - pathlib usage
+    "D",    # pydocstyle - docstring style
+]
+ignore = [
+    "E501",    # Line length
+    "S101",    # Allow assert
+    "SIM103",  # Allow for True/False returns after a test
+    "SIM108",  # Don't force ternary expressions
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = [
+    "D",       # Docstrings
+    "S105",    # Possible hardcoded password
+    "S108",    # Temp directory
+]
+
+[tool.pytest.ini_options]
+addopts = ["--strict-config", "--doctest-modules", "--strict-markers"]
+testpaths = ["tests", "scripts"]
+python_files = "test_*.py"
+timeout = 60
+xfail_strict = true
+markers = [
+    "unit: Unit tests",
+    "component: Component tests",
+    "integration: Integration tests",
+    "e2e: End-to-end tests",
+]
+
+[tool.ty.environment]
+python-version = "3.13"
+
+[tool.ty.src]
+exclude = [
+    "build/**",
+    ".venv/**",
+    ".github/**",
+    ".vscode/**",
+    "**/__pycache__",
+]
+
+[tool.ty.rules]
+unused-ignore-comment = "error"
